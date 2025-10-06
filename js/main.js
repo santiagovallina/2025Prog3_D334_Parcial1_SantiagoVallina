@@ -118,6 +118,8 @@ function imprimirDatosAlumno() {
 }
 
 
+
+
 /* Ejercicio 3 */
 
 /* recorro todos los elementos del array y con cada uno creo un bloque
@@ -150,7 +152,6 @@ function filtrarProducto(){
 }
 
 
-
 /* Ejercicio 5 */
 
 /* Recorro el carrito. Si la fruta ya se encuentra en este, le sumo uno a la cantidad.
@@ -168,6 +169,7 @@ function agregarACarrito(idFruta){
     console.log(carrito);
     mostrarCarrito();
     actualizarCarrito();
+    imprimirContador(carrito)
 }
 
 
@@ -203,6 +205,7 @@ function eliminarDelCarrito(indiceDelObj)
     carrito.splice(indiceDelObj, 1);
     mostrarCarrito();
     actualizarCarrito();
+    imprimirContador(carrito)
 }
 
 
@@ -218,11 +221,14 @@ function actualizarCarrito()
 
 
 /* Ejercicio 7 */
-
 //cuento el total de productos en el carrito 
-function cantidadTotalCarrito() {
-    return carrito.lenght;
+function imprimirContador(lista) {
+    const divContador = document.getElementById("carrito-texto");
+    const totalProductos = lista.reduce((acumulador, fruta) => acumulador + fruta.cantidad, 0);
+    divContador.textContent = `Carrito: ${totalProductos}`;
 }
+
+
 
 // recorro los productos del carrito y sumo los precios de cada uno
 function precioTotal(){
@@ -244,14 +250,14 @@ function vaciarCarrito(){
     carrito = [];
     mostrarCarrito();
     actualizarCarrito();
+    imprimirContador(carrito)
 }
-
-
 
 
 
 function init (){
     imprimirDatosAlumno()
+    imprimirContador(carrito)
     mostrarLista(frutas)
     mostrarCarrito()
 }
